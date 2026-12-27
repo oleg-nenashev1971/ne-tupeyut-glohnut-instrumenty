@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Реестр сигналов: что вы перестали считать сигналом</title>
+<style>
+:root{--bg:#f4f6f9;--fg:#1d2733;--panel:#fff;--card:#F3F6FA;--line:#d4dae2;--navy:#16213E;--navy2:#1E2761;
+  --mute:#6B7A86;--g:#2E9E5B;--gb:#e2f3e4;--y:#B7791F;--yb:#fff5e2;--r:#D64545;--rb:#fdeaea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 20px}
+header h1{margin:0;font-size:20px}
+header .sub{font-size:13px;opacity:.85;margin-top:2px;max-width:900px}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 20px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+.btn.p{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.lead{color:var(--mute);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{background:var(--card);font-weight:600}
+td.n{width:34px;text-align:center;color:var(--mute)}
+td input[type=text]{width:100%;border:1px solid var(--line);border-radius:6px;padding:5px 7px;font:inherit}
+td input[type=number]{width:92px;border:1px solid var(--line);border-radius:6px;padding:5px 7px;font:inherit}
+td select{border:1px solid var(--line);border-radius:6px;padding:5px 6px;font:inherit;max-width:100%}
+.del{border:0;background:none;color:var(--r);font-size:17px;cursor:pointer;padding:0 4px}
+.result{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px}
+.result h2{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.res-name{font-size:20px;font-weight:700;color:var(--navy2)}
+.res-note{color:var(--mute);font-size:14px;margin-top:4px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 11px;font-size:13px;background:var(--card)}
+.chip.b{border-color:var(--r);background:var(--rb);color:#8d2626}
+.chip.g{border-color:var(--g);background:var(--gb);color:#1e6b3c}
+.chip.y{border-color:var(--y);background:var(--yb);color:#7a5312}
+.box{border-left:4px solid var(--navy);background:var(--card);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;break-inside:avoid}
+.box.y{border-left-color:var(--y);background:var(--yb)}
+.box.g{border-left-color:var(--g);background:var(--gb)}
+.box.r{border-left-color:var(--r);background:var(--rb)}
+.foot{font-size:12.5px;color:var(--mute);margin-top:16px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.q .qt{font-weight:600}
+.q .seg{display:inline-flex;gap:0;margin-top:8px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.q .seg button{border:0;border-right:1px solid var(--line);background:#fff;padding:6px 14px;font:inherit;cursor:pointer}
+.q .seg button:last-child{border-right:0}
+.q .seg button.on{background:var(--navy2);color:#fff}
+.q .num{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--navy2);color:#fff;font:700 12px/24px "Segoe UI";text-align:center;margin-right:6px}
+.big{font-size:38px;font-weight:700;line-height:1.1}
+.bar{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,#f6c9c9,#eef0f3,#c7e6cf);border:1px solid var(--line);margin:10px 0 4px}
+.bar i{position:absolute;top:-5px;width:4px;height:26px;background:var(--navy2);border-radius:2px}
+.barlab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+pre#selftest{white-space:pre-wrap;font:12px/1.4 Consolas,monospace;background:#fff;border:1px dashed var(--line);padding:8px;margin-top:14px}
+@media print{body{background:#fff}header{background:#fff;color:#000;border-bottom:2px solid #000}.row,.noprint{display:none}
+  .panel,.result,.q{break-inside:avoid}}
+</style></head>
+<body>
+<header><h1>Реестр сигналов</h1>
+<div class="sub">Инструмент к статье «Не тупеют — глохнут». Внесите сигналы за месяц — и посмотрите, сколько из них шум, сколько вы не заметили и в какую дверь вы уже зашли.</div></header>
+<div class="wrap">
+
+<div class="panel">
+  <div class="row">
+    <span>Внесите сигналы за месяц: что подало голос. Цена ошибки — во что обошлось бы, если бы сигнал не услышали.</span>
+    <button class="btn p" id="add">Добавить сигнал</button>
+    <button class="btn" id="demo">Показать пример</button>
+    <button class="btn" id="reset">Очистить</button>
+    <button class="btn" onclick="window.print()">Печать</button>
+  </div>
+</div>
+<table id="tbl">
+  <thead><tr><th>№</th><th>Сигнал: что подало голос</th><th>Заметил?</th><th>Цена ошибки, ₽</th><th>Кто платит</th><th></th></tr></thead>
+  <tbody id="tb"></tbody>
+</table>
+<div class="result" id="result">
+  <h2>Итог</h2>
+  <div class="res-name" id="res-name">реестр пуст</div>
+  <div class="res-note" id="res-note">Добавьте хотя бы один сигнал — или нажмите «Показать пример».</div>
+  <div class="row" id="chips" style="margin-top:8px"></div>
+</div>
+<div class="box"><b>Правило.</b> Сигнал жив, пока он редкий и платный. Сигнал, у которого нет цены, — шум; шум не слышит никто, и правильно.</div>
+<div class="box y"><b>Что делать с итогом.</b> Если ни за один сигнал никто не платит — это не спокойствие, а глухота. Если цена есть, а вы не заметили — вы в третьей двери: не согласились с потерей, а просто не услышали.</div>
+<div class="foot">Источник: статья «Не тупеют — глохнут». Один файл, работает без интернета и установки. Отметки хранятся в браузере.</div>
+<pre id="selftest" style="display:none"></pre>
+</div>
+<script>
+
+var KEY='reestr_signalov_v1';
+var ROWS=[];
+try{ ROWS=JSON.parse(localStorage.getItem(KEY)||'[]')||[]; }catch(e){ ROWS=[]; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(ROWS)); }catch(e){} }
+var PAY=[['none','никто'],['ceh','цех'],['zak','заказчик'],['me','я сам']];
+function paid(r){ return (+r.c>0) && r.p!=='none'; }
+
+function render(){
+  var h='';
+  ROWS.forEach(function(r,i){
+    h+='<tr>'+
+       '<td class="n">'+(i+1)+'</td>'+
+       '<td><input type="text" data-i="'+i+'" data-f="t" value="'+String(r.t||'').replace(/"/g,'&quot;')+'" placeholder="скрип, рекламация, вопрос, отклонение"></td>'+
+       '<td><select data-i="'+i+'" data-f="z">'+
+         '<option value="yes"'+(r.z==='yes'?' selected':'')+'>заметил</option>'+
+         '<option value="no"'+(r.z==='no'?' selected':'')+'>не заметил</option></select></td>'+
+       '<td><input type="number" min="0" step="1000" data-i="'+i+'" data-f="c" value="'+(+r.c||0)+'"></td>'+
+       '<td><select data-i="'+i+'" data-f="p">'+PAY.map(function(o){
+          return '<option value="'+o[0]+'"'+(r.p===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></td>'+
+       '<td class="n"><button class="del" data-del="'+i+'" title="удалить">&#10005;</button></td>'+
+       '</tr>';
+  });
+  document.getElementById('tb').innerHTML=h;
+}
+
+function calc(){
+  var N=ROWS.length, P=0, M=0, C=0, i;
+  for(i=0;i<N;i++){ if(paid(ROWS[i])) P++; if(ROWS[i].z==='no') M++; C+=(+ROWS[i].c||0); }
+  var noise=N-P, pct=N?Math.round(noise*100/N):0;
+  var name='сигналов: '+N+' · платных: '+P+' · шума: '+pct+' % · не замечено: '+M;
+  var note;
+  if(!N){ name='реестр пуст'; note='Добавьте хотя бы один сигнал — или нажмите «Показать пример».'; }
+  else if(P===0){ note='Ни за один сигнал никто не платит. Это не спокойствие, это глухота: сигнал, у которого нет цены, — шум.'; }
+  else if(M>0){ note='Вы не заметили '+M+' из '+N+'. Это третья дверь: не согласие с потерей, а «не услышал».'; }
+  else if(noise*2>N){ note='Больше половины ваших сигналов — шум: кричат, но за них никто не платит. Слух тратится на них.'; }
+  else { note='Реестр живой: сигналы с ценой есть, и вы их заметили. Держите их редкими и платными.'; }
+  document.getElementById('res-name').textContent=name;
+  document.getElementById('res-note').textContent=note;
+  var ch=document.getElementById('chips');
+  ch.innerHTML='<span class="chip g">платных: '+P+'</span>'+
+               '<span class="chip y">шума: '+noise+'</span>'+
+               '<span class="chip'+(M?' b':'')+'">не замечено: '+M+'</span>'+
+               '<span class="chip">цена под риском: '+C.toLocaleString('ru-RU')+' ₽</span>';
+  return {N:N, P:P, noise:noise, M:M, C:C, name:name, note:note};
+}
+
+document.getElementById('tb').addEventListener('input', function(e){
+  var el=e.target, i=+el.getAttribute('data-i'), f=el.getAttribute('data-f');
+  if(isNaN(i)||!f) return;
+  if(f==='c') ROWS[i].c=Math.max(0, +el.value||0); else ROWS[i].t=el.value;
+  save(); calc();
+});
+document.getElementById('tb').addEventListener('change', function(e){
+  var el=e.target, i=+el.getAttribute('data-i'), f=el.getAttribute('data-f');
+  if(isNaN(i)||!f) return;
+  if(f==='z') ROWS[i].z=el.value; else if(f==='p') ROWS[i].p=el.value;
+  save(); calc();
+});
+document.getElementById('tb').addEventListener('click', function(e){
+  var b=e.target.closest ? e.target.closest('[data-del]') : null;
+  if(!b) return;
+  ROWS.splice(+b.getAttribute('data-del'),1); save(); render(); calc();
+});
+var DEMO=[
+  {t:'Обугленное кольцо на разборе — обошлось', z:'yes', c:0, p:'none'},
+  {t:'Тревога на мониторе — 47 раз за смену', z:'no', c:0, p:'none'},
+  {t:'Скрип станка после переналадки', z:'yes', c:12000, p:'ceh'},
+  {t:'Вопрос молодого: «а почему у нас так?»', z:'yes', c:0, p:'none'}
+];
+document.getElementById('add').addEventListener('click', function(){ ROWS.push({t:'',z:'yes',c:0,p:'none'}); save(); render(); calc(); });
+document.getElementById('demo').addEventListener('click', function(){ ROWS=DEMO.map(function(r){return {t:r.t,z:r.z,c:r.c,p:r.p};}); save(); render(); calc(); });
+document.getElementById('reset').addEventListener('click', function(){ ROWS=[]; save(); render(); calc(); });
+
+function setRows(a){ ROWS=a.map(function(r){return {t:r.t,z:r.z,c:r.c,p:r.p};}); save(); render(); calc(); }
+render(); calc();
+
+function selftestRun(){
+  var out=[], fails=0;
+  function T(name, cond, info){ if(cond) out.push('OK   '+name); else { fails++; out.push('FAIL '+name+' :: '+info); } }
+  try{ 
+  var keep=ROWS.slice();
+  ROWS=[]; var r0=calc(); T('пусто', r0.N===0 && r0.name==='реестр пуст', r0.name);
+  ROWS=DEMO.map(function(r){return {t:r.t,z:r.z,c:r.c,p:r.p};}); var r1=calc();
+  T('демо: 4 сигнала', r1.N===4, r1.N);
+  T('демо: платных 1', r1.P===1, r1.P);
+  T('демо: шума 3', r1.noise===3, r1.noise);
+  T('демо: не замечено 1', r1.M===1, r1.M);
+  T('демо: вывод про «не заметили»', r1.note.indexOf('не заметили')>=0, r1.note);
+  ROWS=[{t:'a',z:'yes',c:0,p:'none'},{t:'b',z:'no',c:0,p:'none'}]; var r2=calc();
+  T('весь шум: вывод про глухоту', r2.P===0 && r2.note.indexOf('глухота')>=0, r2.note);
+  ROWS=[{t:'a',z:'yes',c:5000,p:'ceh'},{t:'b',z:'yes',c:0,p:'none'},{t:'c',z:'yes',c:100,p:'me'}]; var r3=calc();
+  T('живой реестр', r3.P===2 && r3.M===0 && r3.note.indexOf('живой')>=0, r3.note);
+  ROWS=keep; render(); calc();
+ }catch(e){ fails++; out.push('FAIL исключение: '+e); }
+  out.push('---'); out.push('ИТОГ: '+(out.length-2-fails)+' OK, '+fails+' FAIL');
+  var p=document.getElementById('selftest'); p.style.display='block'; p.textContent=out.join('\n');
+  return fails;
+}
+if(location.hash==='#selftest'){ try{ selftestRun(); }catch(e){ document.body.setAttribute('data-selftest-err', e); } }
+
+</script>
+</body></html>

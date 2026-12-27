@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автоматизировать или информировать: семь вопросов к внедрению</title>
+<style>
+:root{--bg:#f4f6f9;--fg:#1d2733;--panel:#fff;--card:#F3F6FA;--line:#d4dae2;--navy:#16213E;--navy2:#1E2761;
+  --mute:#6B7A86;--g:#2E9E5B;--gb:#e2f3e4;--y:#B7791F;--yb:#fff5e2;--r:#D64545;--rb:#fdeaea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 20px}
+header h1{margin:0;font-size:20px}
+header .sub{font-size:13px;opacity:.85;margin-top:2px;max-width:900px}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 20px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+.btn.p{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.lead{color:var(--mute);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{background:var(--card);font-weight:600}
+td.n{width:34px;text-align:center;color:var(--mute)}
+td input[type=text]{width:100%;border:1px solid var(--line);border-radius:6px;padding:5px 7px;font:inherit}
+td input[type=number]{width:92px;border:1px solid var(--line);border-radius:6px;padding:5px 7px;font:inherit}
+td select{border:1px solid var(--line);border-radius:6px;padding:5px 6px;font:inherit;max-width:100%}
+.del{border:0;background:none;color:var(--r);font-size:17px;cursor:pointer;padding:0 4px}
+.result{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px}
+.result h2{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.res-name{font-size:20px;font-weight:700;color:var(--navy2)}
+.res-note{color:var(--mute);font-size:14px;margin-top:4px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 11px;font-size:13px;background:var(--card)}
+.chip.b{border-color:var(--r);background:var(--rb);color:#8d2626}
+.chip.g{border-color:var(--g);background:var(--gb);color:#1e6b3c}
+.chip.y{border-color:var(--y);background:var(--yb);color:#7a5312}
+.box{border-left:4px solid var(--navy);background:var(--card);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;break-inside:avoid}
+.box.y{border-left-color:var(--y);background:var(--yb)}
+.box.g{border-left-color:var(--g);background:var(--gb)}
+.box.r{border-left-color:var(--r);background:var(--rb)}
+.foot{font-size:12.5px;color:var(--mute);margin-top:16px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.q .qt{font-weight:600}
+.q .seg{display:inline-flex;gap:0;margin-top:8px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.q .seg button{border:0;border-right:1px solid var(--line);background:#fff;padding:6px 14px;font:inherit;cursor:pointer}
+.q .seg button:last-child{border-right:0}
+.q .seg button.on{background:var(--navy2);color:#fff}
+.q .num{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--navy2);color:#fff;font:700 12px/24px "Segoe UI";text-align:center;margin-right:6px}
+.big{font-size:38px;font-weight:700;line-height:1.1}
+.bar{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,#f6c9c9,#eef0f3,#c7e6cf);border:1px solid var(--line);margin:10px 0 4px}
+.bar i{position:absolute;top:-5px;width:4px;height:26px;background:var(--navy2);border-radius:2px}
+.barlab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+pre#selftest{white-space:pre-wrap;font:12px/1.4 Consolas,monospace;background:#fff;border:1px dashed var(--line);padding:8px;margin-top:14px}
+@media print{body{background:#fff}header{background:#fff;color:#000;border-bottom:2px solid #000}.row,.noprint{display:none}
+  .panel,.result,.q{break-inside:avoid}}
+</style></head>
+<body>
+<header><h1>Автоматизировать или информировать</h1>
+<div class="sub">Инструмент к статье «Не тупеют — глохнут». Семь вопросов к любому внедрению ИИ: снимает ли оно навык или вооружает знанием (различение Зубофф, 1988).</div></header>
+<div class="wrap">
+
+<div class="panel">
+  <div class="row">
+    <span>Семь вопросов к любому внедрению: ИИ, монитор, чек-лист, новая АСУ. Отвечайте про то, что уже стоит, а не про то, что обещали.</span>
+    <button class="btn" id="demo">Показать пример</button>
+    <button class="btn" id="reset">Сбросить ответы</button>
+    <button class="btn" onclick="window.print()">Печать</button>
+  </div>
+</div>
+<div id="qs"></div>
+<div class="result" id="result">
+  <h2>Итог</h2>
+  <div class="big" id="score">0</div>
+  <div class="res-name" id="res-name">пока не отвечено</div>
+  <div class="bar"><i id="mk" style="left:50%"></i></div>
+  <div class="barlab"><span>снимает навык</span><span>вооружает знанием</span></div>
+  <div class="res-note" id="res-note">Ответьте на вопросы выше.</div>
+</div>
+<div class="box"><b>Различение Зубофф (1988).</b> Один и тот же инструмент может автоматизировать — снять навык — или информировать — вооружить знанием. Разница не в железе и не в модели, а в том, кто и зачем его поставил.</div>
+<div class="box y"><b>Что считать.</b> Не «умный ли инструмент», а останется ли рядом с ним человек, который способен заметить его ошибку.</div>
+<div class="foot">Источник: статья «Не тупеют — глохнут». Один файл, работает без интернета и установки. Отметки хранятся в браузере.</div>
+<pre id="selftest" style="display:none"></pre>
+</div>
+<script>
+
+var KEY='avtomatizirovat_v1';
+var ans={};
+try{ ans=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ ans={}; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(ans)); }catch(e){} }
+var Q=[
+ 'Инструмент показывает ход решения и исходные данные, а не только ответ.',
+ 'Результат можно проверить руками — и его хотя бы раз проверяли.',
+ 'Если инструмент выключить, ваш сотрудник сделает ту же работу — пусть медленнее.',
+ 'Ошибку инструмента человек заметит до того, как она уйдёт заказчику.',
+ 'У результата есть владелец — фамилия, а не «внедрили и забыли».',
+ 'Мы мерили, что стало с квалификацией людей, а не только со скоростью.',
+ 'Инструмент ставят на то, что человек умеет делать сам, а не вместо этого.'
+];
+var LAB=[['yes','да'],['no','нет'],['dunno','не знаю']];
+function render(){
+  var h='';
+  Q.forEach(function(q,i){
+    h+='<div class="q" id="q'+(i+1)+'"><div class="qt"><span class="num">'+(i+1)+'</span>'+q+'</div><div class="seg">';
+    LAB.forEach(function(o){ h+='<button data-i="'+i+'" data-v="'+o[0]+'"'+(ans[i]===o[0]?' class="on"':'')+'>'+o[1]+'</button>'; });
+    h+='</div></div>';
+  });
+  document.getElementById('qs').innerHTML=h;
+}
+function calc(){
+  var done=0, s=0, i, v;
+  for(i=0;i<Q.length;i++){ v=ans[i]; if(!v) continue; done++; if(v==='yes') s++; else if(v==='no') s--; }
+  var name='пока не отвечено', note='Ответьте на вопросы выше.';
+  if(done===0){ }
+  else if(s>=4){ name='Вооружает знанием'; note='Инструмент показывает, что произошло и почему. Навык остаётся и растёт — это информирование.'; }
+  else if(s>=1){ name='Скорее информирует'; note='Есть признаки информирования, но часть ответов «нет» или «не знаю». Проверьте их до того, как тиражировать.'; }
+  else if(s===0){ name='Смотрит в обе стороны'; note='Ровно ноль: инструмент и снимает навык, и вооружает. Разница в постановке задачи, а не в модели.'; }
+  else if(s>=-3){ name='Скорее снимает навык'; note='Больше «нет», чем «да»: инструмент делает за человека и не показывает, как. Навык уходит тихо.'; }
+  else { name='Снимает навык'; note='Через год рядом с таким инструментом не останется того, кто заметит его ошибку.'; }
+  document.getElementById('score').textContent=(s>0?'+':'')+s;
+  document.getElementById('res-name').textContent=name;
+  document.getElementById('res-note').textContent=note;
+  var pct=50+s/7*50;
+  document.getElementById('mk').style.left='calc('+pct.toFixed(1)+'% - 2px)';
+  return {done:done, s:s, name:name, note:note};
+}
+document.getElementById('qs').addEventListener('click', function(e){
+  var b=e.target.closest ? e.target.closest('button[data-i]') : null;
+  if(!b) return;
+  ans[+b.getAttribute('data-i')]=b.getAttribute('data-v');
+  save(); render(); calc();
+});
+document.getElementById('reset').addEventListener('click', function(){ ans={}; save(); render(); calc(); });
+document.getElementById('demo').addEventListener('click', function(){
+  ans={0:'yes',1:'yes',2:'yes',3:'yes',4:'yes',5:'no',6:'yes'}; save(); render(); calc();
+});
+function setAns(o){ ans=o; save(); render(); calc(); }
+render(); calc();
+
+function selftestRun(){
+  var out=[], fails=0;
+  function T(name, cond, info){ if(cond) out.push('OK   '+name); else { fails++; out.push('FAIL '+name+' :: '+info); } }
+  try{ 
+  var keep=JSON.parse(JSON.stringify(ans));
+  ans={}; var r0=calc(); T('пусто', r0.done===0 && r0.name==='пока не отвечено', r0.name);
+  ans={0:'yes',1:'yes',2:'yes',3:'yes',4:'yes',5:'yes',6:'yes'}; var r1=calc();
+  T('все да = +7', r1.s===7 && r1.name==='Вооружает знанием', r1.s+' '+r1.name);
+  ans={0:'no',1:'no',2:'no',3:'no',4:'no',5:'no',6:'no'}; var r2=calc();
+  T('все нет = -7', r2.s===-7 && r2.name==='Снимает навык', r2.s+' '+r2.name);
+  ans={0:'yes',1:'yes',2:'yes',3:'yes',4:'yes',5:'no',6:'yes'}; var r3=calc();
+  T('демо: +5', r3.s===5 && r3.name==='Вооружает знанием', r3.s+' '+r3.name);
+  ans={0:'dunno',1:'dunno',2:'dunno',3:'dunno',4:'dunno',5:'dunno',6:'dunno'}; var r4=calc();
+  T('семь «не знаю» = 0', r4.s===0 && r4.done===7 && r4.name==='Смотрит в обе стороны', r4.s+' '+r4.name);
+  ans={0:'no',1:'no',2:'no',3:'yes',4:'dunno',5:'dunno',6:'dunno'}; var r5=calc();
+  T('минус два = скорее снимает', r5.s===-2 && r5.name==='Скорее снимает навык', r5.s+' '+r5.name);
+  ans=keep; render(); calc();
+ }catch(e){ fails++; out.push('FAIL исключение: '+e); }
+  out.push('---'); out.push('ИТОГ: '+(out.length-2-fails)+' OK, '+fails+' FAIL');
+  var p=document.getElementById('selftest'); p.style.display='block'; p.textContent=out.join('\n');
+  return fails;
+}
+if(location.hash==='#selftest'){ try{ selftestRun(); }catch(e){ document.body.setAttribute('data-selftest-err', e); } }
+
+</script>
+</body></html>

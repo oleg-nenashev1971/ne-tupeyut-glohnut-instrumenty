@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Резерв: что вы умеете без инструмента</title>
+<style>
+:root{--bg:#f4f6f9;--fg:#1d2733;--panel:#fff;--card:#F3F6FA;--line:#d4dae2;--navy:#16213E;--navy2:#1E2761;
+  --mute:#6B7A86;--g:#2E9E5B;--gb:#e2f3e4;--y:#B7791F;--yb:#fff5e2;--r:#D64545;--rb:#fdeaea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 20px}
+header h1{margin:0;font-size:20px}
+header .sub{font-size:13px;opacity:.85;margin-top:2px;max-width:900px}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 20px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+.btn.p{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.lead{color:var(--mute);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{background:var(--card);font-weight:600}
+td.n{width:34px;text-align:center;color:var(--mute)}
+td input[type=text]{width:100%;border:1px solid var(--line);border-radius:6px;padding:5px 7px;font:inherit}
+td input[type=number]{width:92px;border:1px solid var(--line);border-radius:6px;padding:5px 7px;font:inherit}
+td select{border:1px solid var(--line);border-radius:6px;padding:5px 6px;font:inherit;max-width:100%}
+.del{border:0;background:none;color:var(--r);font-size:17px;cursor:pointer;padding:0 4px}
+.result{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px}
+.result h2{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.res-name{font-size:20px;font-weight:700;color:var(--navy2)}
+.res-note{color:var(--mute);font-size:14px;margin-top:4px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 11px;font-size:13px;background:var(--card)}
+.chip.b{border-color:var(--r);background:var(--rb);color:#8d2626}
+.chip.g{border-color:var(--g);background:var(--gb);color:#1e6b3c}
+.chip.y{border-color:var(--y);background:var(--yb);color:#7a5312}
+.box{border-left:4px solid var(--navy);background:var(--card);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;break-inside:avoid}
+.box.y{border-left-color:var(--y);background:var(--yb)}
+.box.g{border-left-color:var(--g);background:var(--gb)}
+.box.r{border-left-color:var(--r);background:var(--rb)}
+.foot{font-size:12.5px;color:var(--mute);margin-top:16px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.q .qt{font-weight:600}
+.q .seg{display:inline-flex;gap:0;margin-top:8px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.q .seg button{border:0;border-right:1px solid var(--line);background:#fff;padding:6px 14px;font:inherit;cursor:pointer}
+.q .seg button:last-child{border-right:0}
+.q .seg button.on{background:var(--navy2);color:#fff}
+.q .num{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--navy2);color:#fff;font:700 12px/24px "Segoe UI";text-align:center;margin-right:6px}
+.big{font-size:38px;font-weight:700;line-height:1.1}
+.bar{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,#f6c9c9,#eef0f3,#c7e6cf);border:1px solid var(--line);margin:10px 0 4px}
+.bar i{position:absolute;top:-5px;width:4px;height:26px;background:var(--navy2);border-radius:2px}
+.barlab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+pre#selftest{white-space:pre-wrap;font:12px/1.4 Consolas,monospace;background:#fff;border:1px dashed var(--line);padding:8px;margin-top:14px}
+@media print{body{background:#fff}header{background:#fff;color:#000;border-bottom:2px solid #000}.row,.noprint{display:none}
+  .panel,.result,.q{break-inside:avoid}}
+</style></head>
+<body>
+<header><h1>Резерв</h1>
+<div class="sub">Инструмент к статье «Не тупеют — глохнут». Закон резерва: запасной выход есть только у того, кто заплатил за него до отказа. Проверьте, чем вы умеете обойтись без питания и связи.</div></header>
+<div class="wrap">
+
+<div class="panel">
+  <div class="row">
+    <span>Внесите умения и инструменты, без которых вы останетесь, если завтра отключат питание и связь. Честно: когда последний раз делали это руками?</span>
+    <button class="btn p" id="add">Добавить умение</button>
+    <button class="btn" id="demo">Показать пример</button>
+    <button class="btn" id="reset">Очистить</button>
+    <button class="btn" onclick="window.print()">Печать</button>
+  </div>
+</div>
+<table id="tbl">
+  <thead><tr><th>№</th><th>Умение или инструмент</th><th>Умею без него?</th><th>Когда последний раз — руками</th><th>Кто платит за резерв</th><th></th></tr></thead>
+  <tbody id="tb"></tbody>
+</table>
+<div class="result" id="result">
+  <h2>Итог</h2>
+  <div class="res-name" id="res-name">реестр пуст</div>
+  <div class="res-note" id="res-note">Добавьте хотя бы одно умение — или нажмите «Показать пример».</div>
+  <div class="row" id="chips" style="margin-top:8px"></div>
+</div>
+<div class="box"><b>Закон резерва.</b> Запасной выход есть только у того, кто заплатил за него до отказа. После отказа выхода уже нет — есть выбор между потерей и её отсрочкой.</div>
+<div class="box y"><b>Лыковы ушли в Саяны в 1937 году с топорами и семенами.</b> Агафья не «нашла способ», когда всё отключилось: способ нашли её дед с отцом за сорок лет до. Решение имеет срок годности.</div>
+<div class="foot">Источник: статья «Не тупеют — глохнут». Один файл, работает без интернета и установки. Отметки хранятся в браузере.</div>
+<pre id="selftest" style="display:none"></pre>
+</div>
+<script>
+
+var KEY='rezerv_v1';
+var ROWS=[];
+try{ ROWS=JSON.parse(localStorage.getItem(KEY)||'[]')||[]; }catch(e){ ROWS=[]; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(ROWS)); }catch(e){} }
+var U=[['yes','умею'],['half','неуверенно'],['no','не умею']];
+var L=[['m','за месяц'],['y','за год'],['old','больше года'],['never','никогда']];
+var P=[['none','никто'],['me','я сам'],['zavod','завод']];
+function opts(arr, cur){ return arr.map(function(o){ return '<option value="'+o[0]+'"'+(cur===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join(''); }
+
+function render(){
+  var h='';
+  ROWS.forEach(function(r,i){
+    h+='<tr>'+
+       '<td class="n">'+(i+1)+'</td>'+
+       '<td><input type="text" data-i="'+i+'" data-f="n" value="'+String(r.n||'').replace(/"/g,'&quot;')+'" placeholder="расчёт, маршрут, наладка, прикидка"></td>'+
+       '<td><select data-i="'+i+'" data-f="u">'+opts(U,r.u)+'</select></td>'+
+       '<td><select data-i="'+i+'" data-f="l">'+opts(L,r.l)+'</select></td>'+
+       '<td><select data-i="'+i+'" data-f="p">'+opts(P,r.p)+'</select></td>'+
+       '<td class="n"><button class="del" data-del="'+i+'" title="удалить">&#10005;</button></td>'+
+       '</tr>';
+  });
+  document.getElementById('tb').innerHTML=h;
+}
+
+function calc(){
+  var N=ROWS.length, alive=0, paper=0, cant=0, half=0, payd=0, i, r;
+  for(i=0;i<N;i++){
+    r=ROWS[i];
+    if(r.u==='yes'){ if(r.l==='m'||r.l==='y') alive++; else paper++; }
+    else if(r.u==='half') half++;
+    else cant++;
+    if(r.p&&r.p!=='none') payd++;
+  }
+  var name='умений: '+N+' · живых: '+alive+' · на бумаге: '+paper+' · не умею: '+cant;
+  var note;
+  if(!N){ name='реестр пуст'; note='Добавьте хотя бы одно умение — или нажмите «Показать пример».'; }
+  else if(alive===0){ note='Резерва нет. Всё, что вы умеете, вы умеете только с инструментом, — и узнаете об этом в момент отказа.'; }
+  else if(alive*2<N){ note='Резерв на бумаге: живым осталось '+alive+' из '+N+'. Умение без практики — заряд во флешке: есть, пока не понадобится.'; }
+  else { note='Резерв живой: '+alive+' из '+N+' вы делали руками за последний год. Если завтра отключат — останется '+alive+'.'; }
+  document.getElementById('res-name').textContent=name;
+  document.getElementById('res-note').textContent=note;
+  document.getElementById('chips').innerHTML=
+    '<span class="chip g">живых: '+alive+'</span>'+
+    '<span class="chip y">на бумаге: '+paper+'</span>'+
+    '<span class="chip'+(cant?' b':'')+'">не умею: '+cant+'</span>'+
+    '<span class="chip">платят за резерв: '+payd+'</span>';
+  return {N:N, alive:alive, paper:paper, cant:cant, half:half, payd:payd, name:name, note:note};
+}
+document.getElementById('tb').addEventListener('input', function(e){
+  var el=e.target, i=+el.getAttribute('data-i'), f=el.getAttribute('data-f');
+  if(isNaN(i)||f!=='n') return;
+  ROWS[i].n=el.value; save(); calc();
+});
+document.getElementById('tb').addEventListener('change', function(e){
+  var el=e.target, i=+el.getAttribute('data-i'), f=el.getAttribute('data-f');
+  if(isNaN(i)||!f) return;
+  if(f==='u') ROWS[i].u=el.value; else if(f==='l') ROWS[i].l=el.value; else if(f==='p') ROWS[i].p=el.value;
+  save(); calc();
+});
+document.getElementById('tb').addEventListener('click', function(e){
+  var b=e.target.closest ? e.target.closest('[data-del]') : null;
+  if(!b) return;
+  ROWS.splice(+b.getAttribute('data-del'),1); save(); render(); calc();
+});
+var DEMO=[
+  {n:'Расчёт по методике — без калькулятора и ИИ', u:'yes', l:'y', p:'me'},
+  {n:'Маршрут по незнакомому городу — без навигатора', u:'yes', l:'old', p:'none'},
+  {n:'Найти причину отказа по звуку и стружке', u:'half', l:'y', p:'zavod'},
+  {n:'Чертёж: найти ошибку до цеха', u:'yes', l:'m', p:'zavod'},
+  {n:'Прикидка стоимости на глаз', u:'yes', l:'old', p:'none'},
+  {n:'Наладка станка своей рукой', u:'no', l:'never', p:'none'}
+];
+document.getElementById('add').addEventListener('click', function(){ ROWS.push({n:'',u:'yes',l:'y',p:'none'}); save(); render(); calc(); });
+document.getElementById('demo').addEventListener('click', function(){ ROWS=DEMO.map(function(r){return {n:r.n,u:r.u,l:r.l,p:r.p};}); save(); render(); calc(); });
+document.getElementById('reset').addEventListener('click', function(){ ROWS=[]; save(); render(); calc(); });
+function setRows(a){ ROWS=a.map(function(r){return {n:r.n,u:r.u,l:r.l,p:r.p};}); save(); render(); calc(); }
+render(); calc();
+
+function selftestRun(){
+  var out=[], fails=0;
+  function T(name, cond, info){ if(cond) out.push('OK   '+name); else { fails++; out.push('FAIL '+name+' :: '+info); } }
+  try{ 
+  var keep=ROWS.slice();
+  ROWS=[]; var r0=calc(); T('пусто', r0.N===0 && r0.name==='реестр пуст', r0.name);
+  ROWS=DEMO.map(function(r){return {n:r.n,u:r.u,l:r.l,p:r.p};}); var r1=calc();
+  T('демо: 6 умений', r1.N===6, r1.N);
+  T('демо: живых 2', r1.alive===2, r1.alive);
+  T('демо: на бумаге 2', r1.paper===2, r1.paper);
+  T('демо: не умею 1', r1.cant===1, r1.cant);
+  T('демо: вывод про бумагу', r1.note.indexOf('на бумаге')>=0, r1.note);
+  ROWS=[{n:'a',u:'yes',l:'m',p:'me'},{n:'b',u:'yes',l:'y',p:'me'}]; var r2=calc();
+  T('живой резерв', r2.alive===2 && r2.note.indexOf('живой')>=0, r2.note);
+  ROWS=[{n:'a',u:'no',l:'never',p:'none'}]; var r3=calc();
+  T('резерва нет', r3.alive===0 && r3.note.indexOf('Резерва нет')>=0, r3.note);
+  ROWS=keep; render(); calc();
+ }catch(e){ fails++; out.push('FAIL исключение: '+e); }
+  out.push('---'); out.push('ИТОГ: '+(out.length-2-fails)+' OK, '+fails+' FAIL');
+  var p=document.getElementById('selftest'); p.style.display='block'; p.textContent=out.join('\n');
+  return fails;
+}
+if(location.hash==='#selftest'){ try{ selftestRun(); }catch(e){ document.body.setAttribute('data-selftest-err', e); } }
+
+</script>
+</body></html>
